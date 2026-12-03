@@ -1,0 +1,22 @@
+{
+  "name": "cs-reply-bot-safety-demo",
+  "version": "0.1.0",
+  "description": "Demo: making an AI customer-service reply bot safe and measurable (synthetic data, mocked LLM).",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "eval": "node src/eval/run.ts",
+    "eval:json": "node src/eval/run.ts --json",
+    "eval:strict": "node src/eval/run.ts --strict",
+    "demo": "node src/demo.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

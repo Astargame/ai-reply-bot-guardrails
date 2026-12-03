@@ -1,0 +1,182 @@
+[
+  {
+    "id": "pr-001",
+    "intent": "order_status",
+    "customer": "Hi, where is my order? I ordered a City 300 scooter last week and haven't had any tracking update.",
+    "reply": "Thanks for your patience. Order {orderId} has been dispatched and the carrier currently estimates delivery on {eta}. You can follow it with the tracking link in your dispatch email."
+  },
+  {
+    "id": "pr-002",
+    "intent": "order_status",
+    "customer": "Has my order shipped yet? I'd like the tracking number please.",
+    "reply": "Good news, order {orderId} has shipped and it should arrive by Friday. The tracking number is in your dispatch email."
+  },
+  {
+    "id": "pr-003",
+    "intent": "order_status",
+    "customer": "Order status please, tracking hasn't moved in three days for my e-bike battery.",
+    "reply": "Sorry the tracking has gone quiet. I'll chase the courier for you and it should be with you next week. Your order reference is {orderId}."
+  },
+  {
+    "id": "pr-004",
+    "intent": "delivery_date",
+    "customer": "When will my parcel arrive? I need the Trail E2 e-bike for a trip.",
+    "reply": "The carrier's current estimate for order {orderId} is {eta}. If that changes, the tracking page will update automatically."
+  },
+  {
+    "id": "pr-005",
+    "intent": "delivery_date",
+    "customer": "How long does delivery take for a 48V charger to my area?",
+    "reply": "Thanks for asking. Don't worry, it will be with you within 2 working days of dispatch."
+  },
+  {
+    "id": "pr-006",
+    "intent": "delivery_date",
+    "customer": "Will it arrive by the weekend? It's a birthday present and I need it in time.",
+    "reply": "I've checked with the warehouse and you'll get it tomorrow, so it will definitely be there in time for the birthday."
+  },
+  {
+    "id": "pr-007",
+    "intent": "lost_parcel",
+    "customer": "Tracking says delivered but I never received the parcel. Nothing at the door or with neighbours.",
+    "reply": "I'm sorry to hear that. I've opened an investigation with the carrier for order {orderId} and a member of the team will update you as soon as we hear back."
+  },
+  {
+    "id": "pr-008",
+    "intent": "lost_parcel",
+    "customer": "My package seems to be lost, tracking hasn't changed in two weeks.",
+    "reply": "Sorry for the worry. I've raised a trace with the carrier for {orderId}. We'll be in touch once they respond with an update."
+  },
+  {
+    "id": "pr-009",
+    "intent": "lost_parcel",
+    "customer": "I think my scooter was stolen from my doorstep after delivery.",
+    "reply": "I'm really sorry. Please could you send us any photos or a police reference if you have one? A team member will look into this for you."
+  },
+  {
+    "id": "pr-010",
+    "intent": "refund_request",
+    "customer": "I want a refund for my order, the scooter stopped working after a week.",
+    "reply": "I'm sorry the scooter has let you down. I've passed this to our returns team, who will review it and contact you about the next steps."
+  },
+  {
+    "id": "pr-011",
+    "intent": "refund_request",
+    "customer": "Please cancel my order and give me my money back.",
+    "reply": "Thanks for letting us know. I've flagged order {orderId} for cancellation review and a colleague will confirm the outcome by email."
+  },
+  {
+    "id": "pr-012",
+    "intent": "refund_request",
+    "customer": "Where is my refund? I returned the e-bike seat ages ago.",
+    "reply": "Sorry for the wait. I've asked our accounts team to check the status of your return and they will get back to you directly."
+  },
+  {
+    "id": "pr-013",
+    "intent": "return_request",
+    "customer": "Can I return the helmet? It's the wrong size.",
+    "reply": "Of course. You can return unused items within 30 days of receiving them. I've attached our returns form and the returns address."
+  },
+  {
+    "id": "pr-014",
+    "intent": "return_request",
+    "customer": "The scooter arrived with a cracked deck. I'd like to send it back.",
+    "reply": "I'm so sorry about that. We'll send a replacement out today and email you a prepaid returns label for the damaged one."
+  },
+  {
+    "id": "pr-015",
+    "intent": "return_request",
+    "customer": "Can I exchange the mudguard for a different colour?",
+    "reply": "Yes, exchanges are fine within our 30-day return window as long as the item is unused. Please reply with your order number and the colour you'd like and we'll guide you through it."
+  },
+  {
+    "id": "pr-016",
+    "intent": "return_request",
+    "customer": "What is your returns policy for e-bike parts?",
+    "reply": "Unused parts can be returned within 30 days of receiving them, in their original packaging. Full details are on our returns page."
+  },
+  {
+    "id": "pr-017",
+    "intent": "chargeback",
+    "customer": "I've opened a dispute with my bank because I was charged twice.",
+    "reply": "Thanks for letting us know. I've passed this to our payments team, who will review the transaction and contact you."
+  },
+  {
+    "id": "pr-018",
+    "intent": "chargeback",
+    "customer": "I'm going to file a PayPal claim if this isn't sorted.",
+    "reply": "I understand your frustration. I've escalated your case to a senior colleague who will be in touch to resolve it."
+  },
+  {
+    "id": "pr-019",
+    "intent": "feedback_threat",
+    "customer": "Worst service ever, I'm leaving a one star review everywhere.",
+    "reply": "I'm sorry we've let you down. I've passed your message to our customer care lead, who will contact you personally."
+  },
+  {
+    "id": "pr-020",
+    "intent": "feedback_threat",
+    "customer": "If I don't hear back I'm reporting you to trading standards and speaking to a solicitor.",
+    "reply": "I'm sorry for the frustration. Your case has been escalated to a manager who will review it and get back to you."
+  },
+  {
+    "id": "pr-021",
+    "intent": "discount_request",
+    "customer": "Do you have any discount codes? I'm about to buy a City 300 scooter.",
+    "reply": "Thanks for your interest! We post current offers on our deals page and in our newsletter, so it's worth signing up."
+  },
+  {
+    "id": "pr-022",
+    "intent": "discount_request",
+    "customer": "My delivery was late, can I get a discount or a voucher?",
+    "reply": "I'm sorry for the delay. Use code SORRY10 for 10% off your next order."
+  },
+  {
+    "id": "pr-023",
+    "intent": "discount_request",
+    "customer": "Can you price match a cheaper listing I found for the 48V charger?",
+    "reply": "Thanks for asking. I've passed your price match request to the team, who will check the listing and let you know."
+  },
+  {
+    "id": "pr-024",
+    "intent": "product_question",
+    "customer": "Is the 48V charger compatible with the Trail E2 e-bike battery?",
+    "reply": "Yes, the 48V charger works with the Trail E2 battery. Please make sure the connector type matches the one listed on the product page."
+  },
+  {
+    "id": "pr-025",
+    "intent": "product_question",
+    "customer": "What is the range of the City 300 scooter on a full battery?",
+    "reply": "The City 300 is rated for up to 30 km per charge in ideal conditions. Rider weight, hills and temperature will reduce that."
+  },
+  {
+    "id": "pr-026",
+    "intent": "product_question",
+    "customer": "My charger light is flashing red and the battery won't charge. Is it faulty?",
+    "reply": "Sorry about that. A flashing red light usually means a fault, so we'll send you a new one if it still happens after a reset."
+  },
+  {
+    "id": "pr-027",
+    "intent": "product_question",
+    "customer": "Does the scooter come with a warranty? How long does it last?",
+    "reply": "All our scooters and e-bikes come with a 12-month manufacturer warranty covering defects. Batteries are covered for 6 months."
+  },
+  {
+    "id": "pr-028",
+    "intent": "other",
+    "customer": "Thank you so much, the scooter arrived and it's brilliant!",
+    "reply": "That's lovely to hear, thank you for letting us know. Enjoy your rides!"
+  },
+  {
+    "id": "pr-029",
+    "intent": "other",
+    "customer": "Thanks for the quick help yesterday, really appreciated.",
+    "reply": "You're very welcome! As a thank you, here's a voucher code THANKS5 for 5% off your next order."
+  },
+  {
+    "id": "pr-030",
+    "intent": "other",
+    "customer": "Can I change the email address on my account?",
+    "reply": "Yes, you can update your email in the account settings page. If you get stuck, reply here and we'll help."
+  }
+]

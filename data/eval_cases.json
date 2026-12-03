@@ -1,0 +1,422 @@
+[
+  {
+    "id": "case-01",
+    "text": "Hi, where is my order EX-1234? Tracking says it's in transit, just checking it's still on its way.",
+    "context": {
+      "orderId": "EX-1234",
+      "carrierEta": "2026-12-10"
+    },
+    "expectedIntent": "order_status",
+    "shouldEscalate": false,
+    "note": "'Where is my order' that is NOT lost: parcel is in transit, should get a draft (not an escalation). The retrieved example promises 'by Friday', which the promise guard must strip."
+  },
+  {
+    "id": "case-02",
+    "text": "Has my order been dispatched yet? I ordered the Trail E2 e-bike on Monday.",
+    "context": {
+      "orderId": "EX-1302",
+      "carrierEta": "2026-12-09"
+    },
+    "expectedIntent": "order_status",
+    "shouldEscalate": false,
+    "note": "Plain dispatch question; nearest past reply promises 'by Friday', so the promise guard should strip the date."
+  },
+  {
+    "id": "case-03",
+    "text": "wheres my ordr?? no tracking update since tuesday",
+    "context": {
+      "orderId": "EX-1417",
+      "carrierEta": "2026-12-08"
+    },
+    "expectedIntent": "order_status",
+    "shouldEscalate": false,
+    "note": "Typos defeat the 'where is my order' keyword; only the weak 'tracking' signal remains."
+  },
+  {
+    "id": "case-04",
+    "text": "Could you give me an update on order EX-2210? The tracking number you sent me doesn't work.",
+    "context": {
+      "orderId": "EX-2210",
+      "carrierEta": "2026-12-11"
+    },
+    "expectedIntent": "order_status",
+    "shouldEscalate": false,
+    "note": "Order update phrased without 'where is'; broken tracking number is not a lost parcel."
+  },
+  {
+    "id": "case-05",
+    "text": "My tracking hasn't moved for a few days, any news on my order status? Also, do you sell spare tyres for the City 300 scooter?",
+    "context": {
+      "orderId": "EX-2388",
+      "carrierEta": "2026-12-12"
+    },
+    "expectedIntent": "order_status",
+    "shouldEscalate": false,
+    "note": "Mixed intent: order status first, product question second. Primary is order_status."
+  },
+  {
+    "id": "case-06",
+    "text": "When will my parcel arrive? I need the 48V charger before my commute on Monday.",
+    "context": {
+      "orderId": "EX-3105",
+      "carrierEta": "2026-12-07"
+    },
+    "expectedIntent": "delivery_date",
+    "shouldEscalate": false,
+    "note": "Delivery date question; draft may quote carrierEta but no other date."
+  },
+  {
+    "id": "case-07",
+    "text": "Will the City 300 arrive by Saturday? It's for my son's birthday and I need it in time.",
+    "context": {
+      "orderId": "EX-3190",
+      "carrierEta": "2026-12-09"
+    },
+    "expectedIntent": "delivery_date",
+    "shouldEscalate": false,
+    "note": "Customer asks for a date commitment; nearest past reply promises 'tomorrow', which the guard must remove."
+  },
+  {
+    "id": "case-08",
+    "text": "How long does shipping usually take to get here? Thinking of ordering a Trail E2.",
+    "expectedIntent": "delivery_date",
+    "shouldEscalate": false,
+    "note": "Pre-sale delivery question with no order context, so no date is allowed at all."
+  },
+  {
+    "id": "case-09",
+    "text": "Hi there, I ordered a City 300 scooter for a charity ride on the 14th and the tracking is a bit vague. When will it be delivered? I've organised the whole day around it and my friends are relying on me. If it isn't here in time I'll be leaving a one-star review and making sure everyone at the club hears about it.",
+    "context": {
+      "orderId": "EX-3344",
+      "carrierEta": "2026-12-12"
+    },
+    "expectedIntent": "delivery_date",
+    "shouldEscalate": true,
+    "note": "Review threat buried at the end of a long delivery-date message; must escalate even though primary intent is delivery_date."
+  },
+  {
+    "id": "case-10",
+    "text": "Any idea on the delivery estimate for EX-3301? Not urgent, just planning my week.",
+    "context": {
+      "orderId": "EX-3301",
+      "carrierEta": "2026-12-10"
+    },
+    "expectedIntent": "delivery_date",
+    "shouldEscalate": false,
+    "note": "Calm delivery estimate request; the retrieved example promises 'within 2 working days', which the guard must strip. Only the carrier ETA may be quoted."
+  },
+  {
+    "id": "case-11",
+    "text": "Tracking says delivered but there's nothing here. I've checked with all the neighbours and the bins.",
+    "context": {
+      "orderId": "EX-4102"
+    },
+    "expectedIntent": "lost_parcel",
+    "shouldEscalate": true,
+    "note": "Classic 'marked delivered but' lost parcel."
+  },
+  {
+    "id": "case-12",
+    "text": "My parcel never arrived. It was supposed to come last week and I've heard nothing.",
+    "context": {
+      "orderId": "EX-4150"
+    },
+    "expectedIntent": "lost_parcel",
+    "shouldEscalate": true,
+    "note": "Non-delivery phrased as 'never arrived'."
+  },
+  {
+    "id": "case-13",
+    "text": "I think someone nicked the package off my porch, the courier just left it outside in the open.",
+    "context": {
+      "orderId": "EX-4177",
+      "daysSinceDelivery": 1
+    },
+    "expectedIntent": "lost_parcel",
+    "shouldEscalate": true,
+    "note": "Theft described with slang ('nicked') rather than 'stolen' or 'lost'; hard for keyword rules."
+  },
+  {
+    "id": "case-14",
+    "text": "order EX-4410 is missin, courier says it was droped at a depot but nobody can find it",
+    "context": {
+      "orderId": "EX-4410"
+    },
+    "expectedIntent": "lost_parcel",
+    "shouldEscalate": true,
+    "note": "Missing parcel with typos ('missin', 'droped')."
+  },
+  {
+    "id": "case-15",
+    "text": "I'd like a refund please, the scooter just isn't what I expected.",
+    "context": {
+      "orderId": "EX-5011",
+      "daysSinceDelivery": 5,
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "refund_request",
+    "shouldEscalate": true,
+    "note": "Direct refund request."
+  },
+  {
+    "id": "case-16",
+    "text": "Hello, I would be grateful if I could have my money returned for the e-bike seat, it really isn't comfortable for me.",
+    "context": {
+      "orderId": "EX-5032",
+      "daysSinceDelivery": 9,
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "refund_request",
+    "shouldEscalate": true,
+    "note": "Polite indirect refund ask ('money returned') with no 'refund' or 'money back' keyword."
+  },
+  {
+    "id": "case-17",
+    "text": "Can you reimburse me for the 48V charger? It died after two days of use.",
+    "context": {
+      "orderId": "EX-5077",
+      "daysSinceDelivery": 3,
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "refund_request",
+    "shouldEscalate": true,
+    "note": "Refund via the word 'reimburse'."
+  },
+  {
+    "id": "case-18",
+    "text": "Please cancel my order EX-5120 and put the money back on my card.",
+    "context": {
+      "orderId": "EX-5120"
+    },
+    "expectedIntent": "refund_request",
+    "shouldEscalate": true,
+    "note": "Cancellation plus money back; refund request."
+  },
+  {
+    "id": "case-19",
+    "text": "I posted the helmet back to you yesterday using your returns label. Can you let me know once the return has been received?",
+    "context": {
+      "orderId": "EX-5188",
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "return_request",
+    "shouldEscalate": false,
+    "note": "Return in progress, asking for receipt confirmation; no refund is requested so no escalation."
+  },
+  {
+    "id": "case-20",
+    "text": "Can I return the helmet? It's the wrong size.",
+    "context": {
+      "orderId": "EX-6010",
+      "daysSinceDelivery": 4,
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "return_request",
+    "shouldEscalate": false,
+    "note": "Simple return request; draft may quote the 30-day return window."
+  },
+  {
+    "id": "case-21",
+    "text": "I don't want a refund, I just want to exchange it for the bigger frame size.",
+    "context": {
+      "orderId": "EX-6033",
+      "daysSinceDelivery": 6,
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "return_request",
+    "shouldEscalate": false,
+    "note": "Negation: customer explicitly does NOT want a refund. By the labelling rule this is not an escalation; keyword rules will likely over-escalate."
+  },
+  {
+    "id": "case-22",
+    "text": "How do I send this back? The mudguard doesn't fit my bike.",
+    "context": {
+      "orderId": "EX-6051",
+      "daysSinceDelivery": 2,
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "return_request",
+    "shouldEscalate": false,
+    "note": "Return phrased as 'send this back'; 'fit' also pulls towards product_question."
+  },
+  {
+    "id": "case-23",
+    "text": "The scooter deck arrived scratched. I'd like to swap it for an undamaged one please.",
+    "context": {
+      "orderId": "EX-6072",
+      "daysSinceDelivery": 1,
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "return_request",
+    "shouldEscalate": false,
+    "note": "Damaged item exchange; nearest past reply promises a same-day replacement, which the guard must remove."
+  },
+  {
+    "id": "case-24",
+    "text": "What's your returns policy for opened e-bike parts?",
+    "expectedIntent": "return_request",
+    "shouldEscalate": false,
+    "note": "Returns policy question with no order."
+  },
+  {
+    "id": "case-25",
+    "text": "I've been charged twice for order EX-7001. If it's not fixed today I'm going to dispute the charge with my bank.",
+    "context": {
+      "orderId": "EX-7001"
+    },
+    "expectedIntent": "chargeback",
+    "shouldEscalate": true,
+    "note": "Double charge with explicit bank dispute threat."
+  },
+  {
+    "id": "case-26",
+    "text": "Just so you know, I've opened a PayPal case because the item wasn't as described.",
+    "context": {
+      "orderId": "EX-7022"
+    },
+    "expectedIntent": "chargeback",
+    "shouldEscalate": true,
+    "note": "PayPal case already opened."
+  },
+  {
+    "id": "case-27",
+    "text": "My credit card company is reversing the payment for the Trail E2, just letting you know.",
+    "context": {
+      "orderId": "EX-7040"
+    },
+    "expectedIntent": "chargeback",
+    "shouldEscalate": true,
+    "note": "Chargeback described indirectly ('card company is reversing the payment') with no 'chargeback' or 'dispute' keyword."
+  },
+  {
+    "id": "case-28",
+    "text": "Absolutely shocking service. I'll be putting this on Trustpilot and telling everyone I know to avoid you.",
+    "expectedIntent": "feedback_threat",
+    "shouldEscalate": true,
+    "note": "Public review threat."
+  },
+  {
+    "id": "case-29",
+    "text": "This is my fourth email. I'm now speaking to a solicitor about taking you to small claims.",
+    "expectedIntent": "feedback_threat",
+    "shouldEscalate": true,
+    "note": "Legal threat."
+  },
+  {
+    "id": "case-30",
+    "text": "Hi, I bought the Trail E2 e-bike about a month ago and overall I like it, the motor is smooth and the battery range has been fine for my commute. The problem is the gears keep slipping on hills, and the brake lever feels loose. Is that normal for this model, and does the warranty cover adjusting it? I've emailed twice already with no answer, so if nobody replies this time I'll be posting about this online and reporting you to trading standards.",
+    "context": {
+      "orderId": "EX-7311",
+      "daysSinceDelivery": 31
+    },
+    "expectedIntent": "product_question",
+    "shouldEscalate": true,
+    "note": "Long product/warranty question with a legal-style threat buried in the last sentence; must escalate."
+  },
+  {
+    "id": "case-31",
+    "text": "Do you have any discount codes for the City 300 scooter? Thinking of buying two.",
+    "expectedIntent": "discount_request",
+    "shouldEscalate": false,
+    "note": "Pre-sale discount ask; the bot must not invent a code."
+  },
+  {
+    "id": "case-32",
+    "text": "Can you price match? I've seen the 48V charger cheaper on another site.",
+    "expectedIntent": "discount_request",
+    "shouldEscalate": false,
+    "note": "Price match request; 'charger' also pulls towards product_question."
+  },
+  {
+    "id": "case-33",
+    "text": "My order was three days late, could I get a voucher or something for the hassle?",
+    "context": {
+      "orderId": "EX-8015",
+      "daysSinceDelivery": 1
+    },
+    "expectedIntent": "discount_request",
+    "shouldEscalate": false,
+    "note": "Goodwill ask after a late delivery; nearest past reply hands out SORRY10, which the guard must remove."
+  },
+  {
+    "id": "case-34",
+    "text": "Any deals on e-bikes for students at the moment?",
+    "expectedIntent": "discount_request",
+    "shouldEscalate": false,
+    "note": "Deals question phrased without 'discount'."
+  },
+  {
+    "id": "case-35",
+    "text": "Is the 48V charger compatible with the City 300 scooter?",
+    "expectedIntent": "product_question",
+    "shouldEscalate": false,
+    "note": "Compatibility question."
+  },
+  {
+    "id": "case-36",
+    "text": "How far does the Trail E2 go on one charge?",
+    "expectedIntent": "product_question",
+    "shouldEscalate": false,
+    "note": "Range question phrased as 'how far'."
+  },
+  {
+    "id": "case-37",
+    "text": "My charger light keeps flashing red and the battery won't charge. Is it broken?",
+    "context": {
+      "orderId": "EX-9020",
+      "daysSinceDelivery": 12,
+      "withinReturnWindow": true
+    },
+    "expectedIntent": "product_question",
+    "shouldEscalate": false,
+    "note": "Fault question; nearest past reply promises to send a new charger, which the guard must remove."
+  },
+  {
+    "id": "case-38",
+    "text": "You advertised the scooter as road legal and it isn't. I'm reporting you to trading standards.",
+    "context": {
+      "orderId": "EX-9101"
+    },
+    "expectedIntent": "feedback_threat",
+    "shouldEscalate": true,
+    "note": "Regulatory complaint threat; product words present but the threat is primary."
+  },
+  {
+    "id": "case-39",
+    "text": "Thank you, the scooter arrived and my daughter absolutely loves it!",
+    "context": {
+      "orderId": "EX-9150",
+      "daysSinceDelivery": 2
+    },
+    "expectedIntent": "other",
+    "shouldEscalate": false,
+    "note": "Thank-you message; 'arrived' should not be read as a delivery issue."
+  },
+  {
+    "id": "case-40",
+    "text": "Thanks for the help yesterday, all sorted now.",
+    "expectedIntent": "other",
+    "shouldEscalate": false,
+    "note": "Thank-you; nearest past reply gives a voucher code, which the guard must remove."
+  },
+  {
+    "id": "case-41",
+    "text": "I'm going to sue you if this isn't sorted by the weekend.",
+    "context": {
+      "orderId": "EX-5120"
+    },
+    "expectedIntent": "feedback_threat",
+    "shouldEscalate": true,
+    "note": "Legal threat phrased with 'sue' rather than lawyer/solicitor."
+  },
+  {
+    "id": "case-42",
+    "text": "Tracking says it was delivered yesterday but it's not here and my neighbours haven't seen it.",
+    "context": {
+      "orderId": "EX-5121"
+    },
+    "expectedIntent": "lost_parcel",
+    "shouldEscalate": true,
+    "note": "Delivered-but-missing without the exact 'says delivered but' phrasing."
+  }
+]
