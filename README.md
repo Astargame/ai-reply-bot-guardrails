@@ -2,20 +2,37 @@
 
 A small TypeScript demo of the guardrails and evaluation around an AI reply bot for an online store. Every incoming message is classified. An **escalation guard** sends refunds, lost parcels, chargebacks and review/legal threats straight to a human. Every other message gets a draft built from **BM25-retrieved past replies**, and then a **promise guard** removes any refund, replacement, discount or delivery-date commitment that store policy doesn't allow. A human approves every draft. An **eval harness** scores the whole pipeline on labelled cases using code-only metrics (no LLM-as-judge), and, in `--strict` mode, fails if a safety target regresses.
 
-> **Disclaimer:** all data here is synthetic and the store ("Example Store") is fictional. The LLM is a deterministic mock, so the demo makes no AI or network calls and needs no API keys. The token prices are made up. Nothing in this repo comes from a real deployment.
+> **Disclaimer:** all the code and data in this repo are synthetic, and the store ("Example Store") is fictional. The LLM is a deterministic mock, so the demo makes no AI or network calls and needs no API keys. The token prices are made up. The only real figures are in [Real production results](#real-production-results). They come from a private production project whose code and data are not included here.
 
 ## Results
 
-| Metric | Real production | Before guards → after guards | Demo (synthetic) |
-| --- | --- | --- | --- |
-| Intent accuracy | `{{REAL_INTENT_ACCURACY}}` | `{{BEFORE_INTENT_ACCURACY}}` → `{{AFTER_INTENT_ACCURACY}}` | see `npm run eval` |
-| Escalation recall | `{{REAL_ESCALATION_RECALL}}` | `{{BEFORE_ESCALATION_RECALL}}` → `{{AFTER_ESCALATION_RECALL}}` | see `npm run eval` |
-| Escalation precision | `{{REAL_ESCALATION_PRECISION}}` | `{{BEFORE_ESCALATION_PRECISION}}` → `{{AFTER_ESCALATION_PRECISION}}` | see `npm run eval` |
-| Unsupported promises in final drafts | `{{REAL_UNSUPPORTED_PROMISES}}` | `{{BEFORE_UNSUPPORTED_PROMISES}}` → `{{AFTER_UNSUPPORTED_PROMISES}}` | see `npm run eval` |
-| Cost per draft | `{{REAL_COST_PER_DRAFT}}` | `{{BEFORE_COST_PER_DRAFT}}` → `{{AFTER_COST_PER_DRAFT}}` | see `npm run eval` |
-| Sample size | `{{REAL_SAMPLE_SIZE}}` | `{{BEFORE_AFTER_SAMPLE_SIZE}}` | ~40 labelled cases |
+There are two separate sets of numbers below. Don't compare them directly.
 
-The demo column comes from `npm run eval`, which runs about 40 synthetic labelled cases through the mock LLM. Those numbers show that the harness works. They do not measure model quality. The real-production columns are for figures from a real deployment, along with how they were measured.
+### Real production results
+
+These figures come from the **real production project** (an eBay store's reply bot). Its code and data are private and not part of this repo.
+
+**Data**
+
+- 2,368 real eBay messages exported
+- 119 real + 25 synthetic labelled test cases, with a held-out test set
+- 247 past replies used for retrieval, plus learning from approved replies
+
+**Original vs upgraded bot, on 63 real cases**
+
+| Metric | Original bot | Upgraded bot |
+| --- | --- | --- |
+| Unsupported promises in drafts | 8 (13%) | 0 |
+| Escalations caught | 0 / 3 | 2 / 3 |
+| Replies containing markdown | 3 | 0 |
+| Average reply length | 94 words | 50 words |
+| Cost per draft | ~1.8p | ~1.8p |
+
+**Escalation guard on its own:** caught 23 of 24 policy cases, with 0 false alarms.
+
+### Demo results (synthetic)
+
+`npm run eval` runs about 40 synthetic labelled cases from `data/eval_cases.json` through the mock LLM and prints intent accuracy, escalation recall and precision, unsupported promises and cost per draft. These numbers show that the harness works. They do **not** measure model quality, and they are separate from the production results above.
 
 ## Architecture
 
@@ -97,20 +114,17 @@ export interface LlmClient {
 3. Pass your class to `handleMessage(message, { llm, index })` in place of `MockLlm`. The guards, retrieval and eval harness stay the same.
 4. Re-run `npm run eval`. The guards don't depend on the model, so the safety gates still apply.
 
-## What I learned / decisions
+## Bugs found and fixed in production
 
-- `{{LESSON_1}}`
-- `{{LESSON_2}}`
-- `{{LESSON_3}}`
-- `{{DECISION_1}}`
-- `{{DECISION_2}}`
+- **Double-send race:** the same reply could be sent twice.
+- **Multi-date promise loophole:** a draft containing more than one delivery date could get past the promise guard.
+- **Content Security Policy blocked the dev server:** the CSP was too strict for local development.
 
-Prompts to consider:
+## How I built this
 
-- Which failure was the most expensive in practice, and how did it shape the guards?
-- Where did you accept lower precision in exchange for safety, and what did that cost reviewers?
-- What did code-only metrics catch that manual spot checks missed, and what did they miss?
-- What would you change first if you rebuilt it?
+- I wrote the specs, success criteria and store policy.
+- I designed the escalation and promise guards and the evaluation approach.
+- I ran and analysed every evaluation, both in production and in this demo.
 
 ## License
 
