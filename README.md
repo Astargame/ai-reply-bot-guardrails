@@ -18,7 +18,9 @@ These figures come from the **real production project** (an eBay store's reply b
 - 119 real + 25 synthetic labelled test cases, with a held-out test set
 - 247 past replies used for retrieval, plus learning from approved replies
 
-**Original vs upgraded bot, on 63 real cases**
+**Offline evaluation on 63 real past messages: original vs upgraded bot**
+
+The upgraded bot was not yet live when these were measured.
 
 | Metric | Original bot | Upgraded bot |
 | --- | --- | --- |
@@ -26,7 +28,10 @@ These figures come from the **real production project** (an eBay store's reply b
 | Escalations caught | 0 / 3 | 2 / 3 |
 | Replies containing markdown | 3 | 0 |
 | Average reply length | 94 words | 50 words |
+| Intent classified correctly | 62% | 59%¹ |
 | Cost per draft | ~1.8p | ~1.8p |
+
+¹ A 2-case difference, within run-to-run variation; not an improvement claim.
 
 **Escalation guard on its own:** caught 23 of 24 policy cases, with 0 false alarms.
 
@@ -117,8 +122,15 @@ export interface LlmClient {
 ## Bugs found and fixed in production
 
 - **Double-send race:** the same reply could be sent twice.
-- **Multi-date promise loophole:** a draft containing more than one delivery date could get past the promise guard.
+- **Multi-date promise loophole:** if the courier gave any delivery estimate, the guard accepted every date in the same sentence, so "Evri expects Friday, and if it slips we'll get it to you by Monday" got through. Now every date must match the courier's estimate, and dates the store commits to itself are always held.
 - **Content Security Policy blocked the dev server:** the CSP was too strict for local development.
+
+## What I learned
+
+- Measure before changing anything.
+- Deterministic guards beat prompting for safety rules.
+- Check every claim in a sentence, not just the first.
+- Make sure the feature you're measuring is actually switched on.
 
 ## How I built this
 
